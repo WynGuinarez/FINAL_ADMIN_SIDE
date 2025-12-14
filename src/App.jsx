@@ -1,113 +1,102 @@
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
-import Navbar from './components/Navbar'
+import Sidebar from './components/Sidebar'
+import Header from './components/Header'
 import RequireAuth from './components/RequireAuth'
 import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
-import AddAccount from './pages/AddAccount'
-import RemoveAccounts from './pages/RemoveAccounts'
-import EditAccounts from './pages/EditAccounts'
+import PoliceAccountManagement from './pages/PoliceAccountManagement'
 import Profile from './pages/Profile'
-import ActiveMap from './pages/ActiveMap'
-import ExperimentMap from './pages/ExperimentMap'
+import ManualReport from './pages/ManualReport'
 import { ROUTES } from './constants'
-import './App.css'
+import { SidebarProvider, useSidebar } from './contexts/SidebarContext'
 
 /**
  * Main App Component
  * 
  * Handles:
- * - Main layout structure
+ * - Main layout structure with sidebar
  * - Route definitions
- * - Conditional navbar rendering
+ * - Conditional sidebar rendering
  * - Authentication guard
  */
 export default function App() {
+  return (
+    <SidebarProvider>
+      <AppContent />
+    </SidebarProvider>
+  )
+}
+
+function AppContent() {
   const location = useLocation()
   const isLoginPage = location.pathname === ROUTES.LOGIN
+  const { isCollapsed } = useSidebar()
 
-  return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-black">
-      {!isLoginPage && <Navbar />}
-      <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
+  if (isLoginPage) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-black">
         <Routes>
           <Route path={ROUTES.LOGIN} element={<Login />} />
-          
-          <Route
-            path={ROUTES.DASHBOARD}
-            element={
-              <RequireAuth>
-                <Dashboard />
-              </RequireAuth>
-            }
-          />
-          
-          <Route
-            path="/dashboard"
-            element={
-              <RequireAuth>
-                <Dashboard />
-              </RequireAuth>
-            }
-          />
-          
-          <Route
-            path={ROUTES.ADD_ACCOUNT}
-            element={
-              <RequireAuth>
-                <AddAccount />
-              </RequireAuth>
-            }
-          />
-          
-          <Route
-            path={ROUTES.REMOVE_ACCOUNTS}
-            element={
-              <RequireAuth>
-                <RemoveAccounts />
-              </RequireAuth>
-            }
-          />
-          
-          <Route
-            path={ROUTES.EDIT_ACCOUNTS}
-            element={
-              <RequireAuth>
-                <EditAccounts />
-              </RequireAuth>
-            }
-          />
-          
-          <Route
-            path={ROUTES.PROFILE}
-            element={
-              <RequireAuth>
-                <Profile />
-              </RequireAuth>
-            }
-          />
-          
-          <Route
-            path={ROUTES.ACTIVE_MAP}
-            element={
-              <RequireAuth>
-                <ActiveMap />
-              </RequireAuth>
-            }
-          />
-          
-          <Route
-            path={ROUTES.EXPERIMENT_MAP}
-            element={
-              <RequireAuth>
-                <ExperimentMap />
-              </RequireAuth>
-            }
-          />
-          
-          {/* Catch-all route */}
-          <Route path="*" element={<Navigate to={ROUTES.DASHBOARD} replace />} />
+          <Route path="*" element={<Navigate to={ROUTES.LOGIN} replace />} />
         </Routes>
-      </main>
+      </div>
+    )
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-black">
+      <Sidebar />
+      <div 
+        className={`flex flex-col h-screen overflow-hidden transition-all duration-300 ease-in-out ${
+          isCollapsed ? 'lg:ml-20' : 'lg:ml-64 xl:ml-72'
+        }`}
+      >
+        <Header />
+        <main className="flex-1 overflow-y-auto overflow-x-hidden px-4 sm:px-6 lg:px-8 py-6 pb-8 min-h-0">
+          <Routes>
+            <Route path={ROUTES.LOGIN} element={<Login />} />
+            
+            <Route
+              path={ROUTES.DASHBOARD}
+              element={
+                <RequireAuth>
+                  <Dashboard />
+                </RequireAuth>
+              }
+            />
+            
+            <Route
+              path={ROUTES.POLICE_ACCOUNTS}
+              element={
+                <RequireAuth>
+                  <PoliceAccountManagement />
+                </RequireAuth>
+              }
+            />
+            
+            <Route
+              path={ROUTES.PROFILE}
+              element={
+                <RequireAuth>
+                  <Profile />
+                </RequireAuth>
+              }
+            />
+            
+            <Route
+              path={ROUTES.MANUAL_REPORT}
+              element={
+                <RequireAuth>
+                  <ManualReport />
+                </RequireAuth>
+              }
+            />
+            
+            {/* Catch-all route */}
+            <Route path="*" element={<Navigate to={ROUTES.DASHBOARD} replace />} />
+          </Routes>
+        </main>
+      </div>
     </div>
   )
 }

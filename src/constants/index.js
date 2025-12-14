@@ -5,12 +5,9 @@
 export const ROUTES = {
   LOGIN: '/login',
   DASHBOARD: '/',
-  ADD_ACCOUNT: '/add-account',
-  REMOVE_ACCOUNTS: '/remove-accounts',
-  EDIT_ACCOUNTS: '/edit-accounts',
+  POLICE_ACCOUNTS: '/police-accounts',
   PROFILE: '/profile',
-  ACTIVE_MAP: '/active-map',
-  EXPERIMENT_MAP: '/experiment-map',
+  MANUAL_REPORT: '/manual-report',
 }
 
 export const STORAGE_KEYS = {
@@ -18,4 +15,9 @@ export const STORAGE_KEYS = {
   ADMIN_TOKEN: 'crash_admin_token',
 }
 
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api'
+// Django backend typically runs on port 8000
+// Update this in .env file: VITE_API_BASE_URL=http://localhost:8000/api
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api'
+
+// Google Maps API key used across the app
+export const GOOGLE_API_KEY = import.meta.env.VITE_GOOGLE_API_KEY || 'AIzaSyDH2oAs9HoUj5BueJRfrAfeZiSkhmMWCok'

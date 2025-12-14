@@ -25,12 +25,3 @@ export function validatePassword(password) {
   return password && password.length >= 6
 }
 
-export function formatPhoneNumber(phone) {
-  if (!phone) return ''
-  return phone.replace(/(\d{2})(\d{3})(\d{4})/, '$1-$2-$3')
-}
-
-export function formatCoordinates(value) {
-  const num = parseFloat(value)
-  return isNaN(num) ? '' : num.toFixed(4)
-}

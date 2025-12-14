@@ -25,22 +25,3 @@ export function getErrorMessage(error) {
   return 'An unexpected error occurred. Please try again.'
 }
 
-export function isNetworkError(error) {
-  return !error.response && error.message === 'Network Error'
-}
-
-export function isTimeoutError(error) {
-  return error.code === 'ECONNABORTED'
-}
-
-export function isAuthError(error) {
-  return error.response?.status === 401 || error.response?.status === 403
-}
-
-export function isNotFoundError(error) {
-  return error.response?.status === 404
-}
-
-export function isValidationError(error) {
-  return error.response?.status === 400
-}

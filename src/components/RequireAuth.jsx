@@ -6,13 +6,14 @@
  */
 
 import { Navigate, useLocation } from 'react-router-dom'
+import { isAuthenticated } from '../utils/auth'
+import { ROUTES } from '../constants'
 
 export function RequireAuth({ children }) {
   const location = useLocation()
-  const user = sessionStorage.getItem('crash_admin_user')
   
-  if (!user) {
-    return <Navigate to="/login" state={{ from: location }} replace />
+  if (!isAuthenticated()) {
+    return <Navigate to={ROUTES.LOGIN} state={{ from: location }} replace />
   }
   
   return children

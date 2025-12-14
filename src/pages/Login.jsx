@@ -39,23 +39,23 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-black px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8 backdrop-blur-2xl bg-white/10 border border-white/20 rounded-3xl shadow-2xl p-8">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-md w-full space-y-8 glass-elevated shadow-2xl shadow-black/40 p-8 lg:p-10">
         {/* Header */}
         <div className="text-center">
-          <div className="flex justify-center mb-4">
-            <div className="w-16 h-16 bg-blue-600/40 backdrop-blur-md rounded-2xl flex items-center justify-center border border-blue-500/60 shadow-lg">
-              <span className="text-blue-300 font-bold text-2xl">C</span>
+          <div className="flex justify-center mb-6">
+            <div className="w-20 h-20 bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl flex items-center justify-center border border-blue-500/40 shadow-xl shadow-blue-500/20">
+              <span className="text-white font-bold text-3xl">C</span>
             </div>
           </div>
-          <h1 className="text-3xl font-bold text-white">CRASH Admin</h1>
-          <p className="mt-2 text-sm text-slate-300">Law Enforcement Management System</p>
+          <h1 className="text-3xl font-bold text-white tracking-tight">CRASH Admin</h1>
+          <p className="mt-2 text-sm text-slate-400 font-medium">Law Enforcement Management System</p>
         </div>
 
         {/* Form */}
         <form className="space-y-6" onSubmit={handleSubmit}>
           <div>
-            <label htmlFor="username" className="block text-sm font-medium text-white mb-2">
+            <label htmlFor="username" className="block text-sm font-semibold text-white mb-2.5">
               Email or Username
             </label>
             <input
@@ -64,13 +64,13 @@ export default function Login() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               required
-              className="w-full px-4 py-3 backdrop-blur-md bg-white/10 border border-white/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400/60 focus:bg-white/20 text-white placeholder-slate-400 transition-all duration-200"
+              className="glass-input w-full"
               placeholder="admin@example.com"
             />
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-sm font-medium text-white mb-2">
+            <label htmlFor="password" className="block text-sm font-semibold text-white mb-2.5">
               Password
             </label>
             <input
@@ -79,37 +79,45 @@ export default function Login() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="w-full px-4 py-3 backdrop-blur-md bg-white/10 border border-white/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400/60 focus:bg-white/20 text-white placeholder-slate-400 transition-all duration-200"
+              className="glass-input w-full"
               placeholder="••••••••"
             />
           </div>
 
           {error && (
-            <div className="flex items-center gap-3 p-4 bg-red-600/30 backdrop-blur-md border border-red-500/60 rounded-xl">
-              <AlertCircle className="text-red-300" size={20} />
-              <p className="text-sm text-red-200">{error}</p>
+            <div className="flex items-center gap-3 p-4 bg-red-500/10 backdrop-blur-md border border-red-500/30 rounded-lg">
+              <AlertCircle className="text-red-400 flex-shrink-0" size={20} />
+              <p className="text-sm text-red-300 font-medium">{error}</p>
             </div>
           )}
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-blue-600/60 backdrop-blur-md text-white font-semibold rounded-xl hover:bg-blue-600/80 transition-all duration-200 border border-blue-500/50 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
+            className="btn-primary w-full flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <LogIn size={18} />
-            {loading ? 'Logging in...' : 'Login'}
+            {loading ? 'Logging in...' : 'Sign In'}
           </button>
         </form>
 
         {/* Footer */}
-        <div className="border-t border-white/20 pt-6">
-          <p className="text-xs text-slate-400 text-center mb-4">
-            No signup available. Admin accounts are created via Supabase dashboard.
+        <div className="border-t border-white/10 pt-6">
+          <p className="text-xs text-slate-500 text-center mb-4 font-medium">
+            No signup available. Admin accounts are created via system administrator.
           </p>
-          <div className="p-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-xl">
-            <p className="text-xs font-semibold text-white mb-2">Demo Credentials:</p>
-            <p className="text-xs text-slate-300">Email: <code className="font-mono bg-white/5 px-2 py-1 rounded text-blue-300">admin@example.com</code></p>
-            <p className="text-xs text-slate-300">Password: <code className="font-mono bg-white/5 px-2 py-1 rounded text-blue-300">password</code></p>
+          <div className="p-4 bg-white/5 backdrop-blur-md border border-white/10 rounded-lg">
+            <p className="text-xs font-semibold text-white mb-3 uppercase tracking-wide">Demo Credentials</p>
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-xs text-slate-400">Email:</span>
+                <code className="font-mono bg-white/10 px-2.5 py-1 rounded text-blue-300 text-xs font-semibold">admin@example.com</code>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-xs text-slate-400">Password:</span>
+                <code className="font-mono bg-white/10 px-2.5 py-1 rounded text-blue-300 text-xs font-semibold">password</code>
+              </div>
+            </div>
           </div>
         </div>
       </div>
